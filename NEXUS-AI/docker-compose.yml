@@ -1,0 +1,17 @@
+services:
+  api:
+    build: ./backend
+    environment:
+      DATABASE_URL: sqlite:////app/data/nexus_demo.db
+      DEMO_SEED: 42
+    ports: ["8000:8000"]
+    volumes:
+      - nexus-data:/app/data
+  web:
+    build: ./frontend
+    environment:
+      VITE_API_URL: http://localhost:8000
+    ports: ["5173:5173"]
+    depends_on: [api]
+volumes:
+  nexus-data:
